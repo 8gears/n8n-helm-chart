@@ -178,6 +178,13 @@ main:
   #        secretKeyRef:
   #          name: db-app
   #          key: dbname
+
+  # Extra envFrom sources (whole ConfigMaps or Secrets loaded as env vars), appended after the chart's own.
+  # extraEnvFrom:
+  #  - secretRef:
+  #      name: n8n-db-credentials
+  #  - configMapRef:
+  #      name: n8n-extra-config
   # ... next k8s specific values section
   ```
 ## Kubernetes Specific Values Section
@@ -414,6 +421,13 @@ worker:
   # Extra environmental variables, so you can reference other configmaps and secrets into n8n as env vars.
   extraEnv: {}
 
+  # Extra envFrom sources (whole ConfigMaps or Secrets loaded as env vars), appended after the chart's own.
+  # extraEnvFrom:
+  #  - secretRef:
+  #      name: n8n-db-credentials
+  #  - configMapRef:
+  #      name: n8n-extra-config
+
   # Define the number of jobs a worker can run in parallel by using the concurrency flag. Default is 10
   concurrency: 10
 
@@ -620,6 +634,12 @@ webhook:
   #   WEBHOOK_URL:
   #     value: "http://webhook.domain.tld"
 
+  # Extra envFrom sources (whole ConfigMaps or Secrets loaded as env vars), appended after the chart's own.
+  # extraEnvFrom:
+  #  - secretRef:
+  #      name: n8n-db-credentials
+  #  - configMapRef:
+  #      name: n8n-extra-config
 
   #
   # Webhook Kubernetes specific settings

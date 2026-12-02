@@ -105,6 +105,9 @@ spec:
             - secretRef:
                 name: {{ include "n8n.fullname" . }}-webhook-secret
             {{- end }}
+            {{- with .Values.webhook.extraEnvFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
 
           {{- $sandboxWired := and .Values.sandbox.enabled (has "webhook" (default (list) .Values.sandbox.wireInto)) }}
           env: {{ or (not (empty .Values.webhook.extraEnv)) $sandboxWired | ternary nil "[]" }}

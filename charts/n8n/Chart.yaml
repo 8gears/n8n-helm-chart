@@ -52,6 +52,4 @@ annotations:
   # supported kinds are added, changed, deprecated, removed, fixed and security.
   artifacthub.io/changes: |
     - kind: added
-      description: "Added an optional sandbox section that wires n8n to an n8n Sandbox Service, the isolated execution environment the instance-ai module needs"
-    - kind: added
-      description: "Added the upstream n8n-sandbox-service chart as an optional dependency, rendered when sandbox.deploy is true"
+      description: "Added main.extraEnvFrom, worker.extraEnvFrom and webhook.extraEnvFrom to load whole ConfigMaps or Secrets as env vars, appended after the chart's own envFrom sources"
